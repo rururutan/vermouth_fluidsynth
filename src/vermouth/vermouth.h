@@ -30,6 +30,7 @@ void midiout_destroy(MIDIHDL hdl);
 void midiout_shortmsg(MIDIHDL hdl, UINT32 msg);
 void midiout_longmsg(MIDIHDL hdl, const void *msg, UINT size);
 const SINT32 *midiout_get(MIDIHDL hdl, UINT *samples);
+int midiout_getfloat(MIDIHDL hdl, float *pcm, UINT frames);
 UINT midiout_get32(MIDIHDL hdl, SINT32 *pcm, UINT size);
 void midiout_setgain(MIDIHDL hdl, int gain);
 

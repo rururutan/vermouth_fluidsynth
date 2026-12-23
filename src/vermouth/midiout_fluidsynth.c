@@ -17,6 +17,7 @@
  *   interleaved stereo stream expected by the existing VERMOUTH host glue.
  */
 
+#include <math.h>
 #include "compiler.h"
 #include "vermouth.h"
 
@@ -457,6 +458,29 @@ const SINT32 * midiout_get(MIDIHDL hdl, UINT *samples)
 
     *samples = n;
     return h->out;
+}
+
+int midiout_getfloat(MIDIHDL hdl, float *pcm, UINT frames)
+{
+    VMFS_HANDLE *h = (VMFS_HANDLE *)(void *)hdl;
+    float left, right;
+    if (!h || !h->synth || (!pcm && frames)) return -1;
+    vmfs_get_master_mix(h, &left, &right);
+    /* Match the gain of the legacy stream when mixed as normalized PCM. */
+    left *= h->out_scale / 32768.0f;
+    right *= h->out_scale / 32768.0f;
+    while (frames) {
+        UINT i, n = frames < VMFS_MAX_BLOCK ? frames : VMFS_MAX_BLOCK;
+        if (fluid_synth_write_float(h->synth, (int)n, pcm, 0, 2, pcm, 1, 2) != FLUID_OK)
+            return -1;
+        for (i = 0; i < n; ++i) {
+            float l = pcm[0] * left, r = pcm[1] * right;
+            *pcm++ = isfinite(l) ? l : 0.0f;
+            *pcm++ = isfinite(r) ? r : 0.0f;
+        }
+        frames -= n;
+    }
+    return 0;
 }
 
 UINT midiout_get32(MIDIHDL hdl, SINT32 *pcm, UINT size)

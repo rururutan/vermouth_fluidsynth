@@ -266,6 +266,10 @@ const SINT32	*ptr;
 	}
 }
 
+DLLAPI int WINAPI vermouth_GetFloat(float *pcm, UINT32 size) {
+    return midiout_getfloat(vermouth_handle, pcm, size);
+}
+
 DLLAPI int WINAPI vermouth_Get32(SINT32 *pcm, UINT32 size) {
 
 	UINT32		count;

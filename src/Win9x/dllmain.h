@@ -17,6 +17,8 @@ DLLAPI int WINAPI vermouth_LongMsg(const UINT8 *sysex, UINT32 len);
 DLLAPI int WINAPI vermouth_Get16(SINT16 *pcm, UINT32 size);
 DLLAPI int WINAPI vermouth_Get32(SINT32 *pcm, UINT32 size);
 
+DLLAPI int WINAPI vermouth_GetFloat(float *pcm, UINT32 size);
+
 DLLAPI HWND WINAPI vermouth_SetParent(HWND hWnd);
 
 

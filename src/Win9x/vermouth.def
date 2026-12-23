@@ -6,4 +6,5 @@ EXPORTS
 	vermouth_LongMsg
 	vermouth_Get16
 	vermouth_Get32
+	vermouth_GetFloat
 	vermouth_SetParent
